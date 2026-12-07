@@ -8,6 +8,9 @@ jobs:
     defaults:
       run:
         working-directory: ${{github.workspace}}/tests/unit
+    concurrency:
+      group: "${{ github.workflow }}-${{ github.ref }}"
+      cancel-in-progress: true
 
     steps:
     - uses: actions/checkout@v2
